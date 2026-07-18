@@ -689,8 +689,13 @@
 
   /* ---------------- 흐름: 홈 / 호스트 / 참여 ---------------- */
   function saveName() {
-    S.myName = $('#name-input').value.trim().slice(0, 8);
     localStorage.setItem('ggbg-name', S.myName);
+  }
+
+  function selectName(name, save) {
+    S.myName = name;
+    $$('#name-chips button').forEach(b => b.classList.toggle('on', b.dataset.name === name));
+    if (save) saveName();
   }
 
   function startHost() {
@@ -736,9 +741,12 @@
   function bind() {
     document.addEventListener('pointerdown', () => Snd.unlock(), { once: true });
 
-    $('#name-input').value = localStorage.getItem('ggbg-name') || '';
-    S.myName = $('#name-input').value;
-    $('#name-input').addEventListener('change', saveName);
+    const savedName = localStorage.getItem('ggbg-name') || '';
+    if (savedName) selectName(savedName, false);
+    $$('#name-chips button').forEach(b => b.addEventListener('click', () => {
+      selectName(b.dataset.name, true);
+      Snd.select();
+    }));
 
     $('#btn-host').addEventListener('click', () => { saveName(); startHost(); });
     $('#btn-goto-join').addEventListener('click', () => { saveName(); showScreen('join'); $('#join-input').focus(); });

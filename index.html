@@ -25,8 +25,12 @@
       </div>
       <h1><span class="t-good">굿 고스트</span> &amp;<br><span class="t-bad">배드 고스트</span></h1>
       <p class="tagline">휴대폰 두 대를 QR로 연결해서 즐기는<br>2인 대전 유령 보드게임</p>
-      <p class="home-label">닉네임 (선택)</p>
-      <input type="text" id="name-input" maxlength="8" placeholder="예: 유령대장" autocomplete="off">
+      <p class="home-label">내 이름을 골라 주세요</p>
+      <div class="name-chips" id="name-chips">
+        <button type="button" data-name="아빠">👨 아빠</button>
+        <button type="button" data-name="엄마">👩 엄마</button>
+        <button type="button" data-name="나은">👧 나은</button>
+      </div>
       <button id="btn-host" class="btn primary">🎲 방 만들기</button>
       <button id="btn-goto-join" class="btn">🔗 초대 코드로 참여</button>
       <button id="btn-rules" class="btn">📖 게임 방법</button>

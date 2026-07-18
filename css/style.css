@@ -125,7 +125,24 @@ input[type="text"]:focus { border-color: var(--violet); }
   50% { transform: translateY(-9px) rotate(3deg); }
 }
 #scr-home { justify-content: center; }
-#name-input { margin: 4px 0 18px; }
+.name-chips { display: flex; gap: 10px; margin: 4px 0 18px; }
+.name-chips button {
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 17px;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.name-chips button:active { transform: scale(0.94); }
+.name-chips button.on {
+  background: linear-gradient(135deg, var(--violet), var(--violet2));
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(108, 79, 224, 0.45);
+}
 .home-label { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
 .version-tag { position: absolute; bottom: 10px; color: rgba(255,255,255,0.25); font-size: 11px; }
 
