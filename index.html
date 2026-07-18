@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>굿 고스트 &amp; 배드 고스트 — QR로 연결하는 2인 유령 보드게임</title>
+  <meta name="description" content="휴대폰 두 대를 QR로 연결해서 즐기는 가이스터(굿 고스트 배드 고스트) 디지털 보드게임">
+  <meta name="theme-color" content="#17102e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%238b6ef3' d='M32 7C19 7 11 18 11 31v20.5c0 3 3.4 4.3 5.5 2.2l4-4 4.2 5c1.7 2 4.8 2 6.5 0l1.8-2.2 1.8 2.2c1.7 2 4.8 2 6.5 0l4.2-5 4 4c2.1 2.1 5.5.8 5.5-2.2V31C53 18 45 7 32 7Z'/%3E%3Ccircle cx='24' cy='30' r='5' fill='%23fff'/%3E%3Ccircle cx='40' cy='30' r='5' fill='%23fff'/%3E%3Ccircle cx='25' cy='31' r='2.4' fill='%231d2340'/%3E%3Ccircle cx='41' cy='31' r='2.4' fill='%231d2340'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ======== 홈 ======== -->
+    <section id="scr-home" class="screen">
+      <div class="title-ghosts">
+        <div class="tg good"><svg viewBox="0 0 64 64"><path class="g-body" d="M32 7C19 7 11 18 11 31v20.5c0 3 3.4 4.3 5.5 2.2l4-4 4.2 5c1.7 2 4.8 2 6.5 0l1.8-2.2 1.8 2.2c1.7 2 4.8 2 6.5 0l4.2-5 4 4c2.1 2.1 5.5.8 5.5-2.2V31C53 18 45 7 32 7Z"/><circle cx="24" cy="30" r="5.2" fill="#fff"/><circle cx="40" cy="30" r="5.2" fill="#fff"/><circle cx="25.3" cy="31" r="2.5" fill="#1d2340"/><circle cx="41.3" cy="31" r="2.5" fill="#1d2340"/><path d="M26 42q6 5 12 0" stroke="#1d2340" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="tg bad"><svg viewBox="0 0 64 64"><path class="g-body" d="M32 7C19 7 11 18 11 31v20.5c0 3 3.4 4.3 5.5 2.2l4-4 4.2 5c1.7 2 4.8 2 6.5 0l1.8-2.2 1.8 2.2c1.7 2 4.8 2 6.5 0l4.2-5 4 4c2.1 2.1 5.5.8 5.5-2.2V31C53 18 45 7 32 7Z"/><path d="M18 24l10 4M46 24l-10 4" stroke="#3d0f22" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="32" r="4.6" fill="#fff"/><circle cx="40" cy="32" r="4.6" fill="#fff"/><circle cx="24.8" cy="32.8" r="2.3" fill="#3d0f22"/><circle cx="39.2" cy="32.8" r="2.3" fill="#3d0f22"/><path d="M25 44l4.6-3 4.4 3 4.4-3 4.6 3" stroke="#3d0f22" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <h1><span class="t-good">굿 고스트</span> &amp;<br><span class="t-bad">배드 고스트</span></h1>
+      <p class="tagline">휴대폰 두 대를 QR로 연결해서 즐기는<br>2인 대전 유령 보드게임</p>
+      <p class="home-label">닉네임 (선택)</p>
+      <input type="text" id="name-input" maxlength="8" placeholder="예: 유령대장" autocomplete="off">
+      <button id="btn-host" class="btn primary">🎲 방 만들기</button>
+      <button id="btn-goto-join" class="btn">🔗 초대 코드로 참여</button>
+      <button id="btn-rules" class="btn">📖 게임 방법</button>
+      <span class="version-tag">v1.0.0</span>
+    </section>
+
+    <!-- ======== 방 만들기 (QR) ======== -->
+    <section id="scr-host" class="screen">
+      <h2>친구를 초대하세요</h2>
+      <div id="qr-box"><div class="qr-loading">방 만드는 중…</div></div>
+      <div class="room-code" id="room-code">· · · · · ·</div>
+      <p class="hint">상대 휴대폰의 <b>카메라</b>로 QR을 찍으면 바로 연결!<br>또는 위의 <b>초대 코드</b>를 알려 주세요.</p>
+      <div id="host-status" class="status">서버에 연결하는 중…</div>
+      <button id="btn-host-cancel" class="btn">← 뒤로</button>
+    </section>
+
+    <!-- ======== 코드 참여 ======== -->
+    <section id="scr-join" class="screen">
+      <h2>초대 코드 입력</h2>
+      <p class="hint" style="margin-bottom:14px">방을 만든 친구의 화면에 표시된<br>6자리 코드를 입력하세요.</p>
+      <input type="text" id="join-input" maxlength="6" placeholder="ABC123" autocomplete="off" autocapitalize="characters">
+      <div id="join-status"></div>
+      <button id="btn-join" class="btn primary">참여하기</button>
+      <button id="btn-join-cancel" class="btn">← 뒤로</button>
+    </section>
+
+    <!-- ======== 게임 ======== -->
+    <section id="scr-play" class="screen">
+      <div class="bar">
+        <span class="dot bad" id="conn-dot"></span>
+        <span class="name" id="opp-name">상대</span>
+        <span id="opp-state"></span>
+        <span class="spacer"></span>
+        <button class="icon-btn" id="btn-rules-game" title="게임 방법">📖</button>
+        <button class="icon-btn" id="btn-sound" title="소리">🔊</button>
+        <button class="icon-btn" id="btn-leave" title="나가기">🚪</button>
+      </div>
+
+      <div class="tray-row">
+        <span class="tray-label">내가 잡은 유령</span>
+        <div class="tray" id="tray-opp"></div>
+      </div>
+
+      <div id="board-wrap">
+        <div id="exit-marker">🌟 탈출!</div>
+        <div id="board">
+          <div id="cells"></div>
+          <div id="pieces"></div>
+        </div>
+      </div>
+
+      <div class="tray-row">
+        <span class="tray-label">잡힌 내 유령</span>
+        <div class="tray" id="tray-me"></div>
+      </div>
+
+      <div class="turnbar neutral" id="turnbar">유령 배치 중</div>
+
+      <!-- 배치 단계 패널 -->
+      <div class="panel" id="setup-panel">
+        <p id="setup-msg">유령 두 개를 차례로 눌러 자리를 바꿔 보세요</p>
+        <div class="setup-btns">
+          <button id="btn-shuffle" class="btn">🔀 섞기</button>
+          <button id="btn-ready" class="btn primary">✅ 준비 완료</button>
+        </div>
+        <div class="legend">
+          <span class="lg"><span class="sw good"></span>착한 유령 ×4</span>
+          <span class="lg"><span class="sw bad"></span>나쁜 유령 ×4</span>
+        </div>
+      </div>
+
+      <!-- 게임 진행 패널 -->
+      <div class="panel hidden" id="game-panel">
+        <div class="bottom-bar">
+          <span id="my-name-tag">나</span>
+          <span class="spacer" style="flex:1"></span>
+          <button class="icon-btn" id="emote-btn" title="이모지 보내기">😊</button>
+        </div>
+      </div>
+
+      <div id="emote-pop">
+        <button>👍</button><button>👏</button><button>😲</button><button>😭</button><button>👻</button><button>🔥</button>
+      </div>
+      <div class="emote-bubble" id="emote-opp"></div>
+      <div class="emote-bubble" id="emote-me"></div>
+    </section>
+  </div>
+
+  <!-- ======== 오버레이 ======== -->
+  <div class="overlay" id="rules-overlay">
+    <div class="card">
+      <h3>👻 게임 방법</h3>
+      <div class="rule"><span class="ri">🎯</span><p><b>6×6 보드</b>에서 서로 유령 8개(<b class="rg">착한 유령 4</b> + <b class="rb">나쁜 유령 4</b>)를 움직여요. <b>내 유령의 색은 나만</b> 볼 수 있어요!</p></div>
+      <div class="rule"><span class="ri">🚶</span><p>내 차례에 유령 하나를 <b>상하좌우 한 칸</b> 움직여요. 상대 유령이 있는 칸으로 가면 <b>잡아요</b> (잡힌 유령의 색은 공개!).</p></div>
+      <div class="rule"><span class="ri">🏆</span><p><b>이기는 방법 3가지</b><br>① 상대의 <b class="rg">착한 유령 4개</b>를 모두 잡기<br>② 내 <b class="rb">나쁜 유령 4개</b>를 상대가 모두 잡게 만들기<br>③ 내 <b class="rg">착한 유령</b>을 상대편 모서리 <b>탈출구</b>로 내보내기</p></div>
+      <div class="rule"><span class="ri">🧠</span><p>상대를 속이는 게 핵심! 나쁜 유령을 착한 유령처럼 보내서 상대가 잡게 만들어 보세요.</p></div>
+      <button id="btn-rules-close" class="btn primary">알겠어요!</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="result-overlay">
+    <div class="card">
+      <div id="result-emoji">🏆</div>
+      <div id="result-title" class="win">승리!</div>
+      <p id="result-reason"></p>
+      <p id="rematch-msg"></p>
+      <button id="btn-rematch" class="btn primary">🔄 한 판 더</button>
+      <button id="btn-result-home" class="btn">🏠 나가기</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="dc-overlay">
+    <div class="card">
+      <h3>📡 연결 끊김</h3>
+      <p id="dc-msg">연결이 끊어졌어요. 다시 연결하는 중…</p>
+      <div id="dc-actions" class="hidden">
+        <button id="btn-dc-retry" class="btn primary">다시 시도</button>
+        <button id="btn-dc-home" class="btn">🏠 나가기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="confirm-overlay">
+    <div class="card">
+      <h3>게임을 나갈까요?</h3>
+      <p>지금 나가면 게임이 끝나요.</p>
+      <button id="btn-confirm-yes" class="btn primary">나가기</button>
+      <button id="btn-confirm-no" class="btn">계속하기</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="vendor/peerjs.min.js"></script>
+  <script src="vendor/qrcode.min.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/net.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
