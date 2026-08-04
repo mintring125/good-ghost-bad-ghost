@@ -169,6 +169,27 @@ input[type="text"]:focus { border-color: var(--violet); }
   text-shadow: 0 0 18px rgba(255, 209, 102, 0.4);
 }
 .hint { color: var(--muted); font-size: 14px; text-align: center; line-height: 1.6; }
+.btn.kakao {
+  margin-top: 16px;
+  background: #fee500;
+  border-color: #fee500;
+  color: #191919;
+  box-shadow: 0 8px 24px rgba(254, 229, 0, 0.2);
+}
+.btn.kakao:active { background: #f4dc00; }
+.text-btn {
+  margin-top: 10px;
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.text-btn:disabled { opacity: .4; cursor: default; }
 .status { margin-top: 16px; font-size: 16px; color: var(--text); min-height: 24px; }
 .status.waiting::after { content: ''; animation: dots 1.4s steps(4, end) infinite; }
 @keyframes dots { 0% { content: ''; } 25% { content: '·'; } 50% { content: '· ·'; } 75% { content: '· · ·'; } }
@@ -362,6 +383,18 @@ input[type="text"]:focus { border-color: var(--violet); }
 
 .bottom-bar { display: flex; align-items: center; gap: 8px; margin-top: 4px; width: 100%; }
 #my-name-tag { font-size: 15px; }
+.reaction-btn {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.reaction-btn:active, .reaction-btn[aria-expanded="true"] { background: var(--panel2); }
+.reaction-btn:disabled { opacity: .45; cursor: default; }
 
 /* ---------- 이모지 ---------- */
 #emote-pop {

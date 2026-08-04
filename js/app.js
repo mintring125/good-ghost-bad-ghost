@@ -3,7 +3,8 @@
  * 굿 고스트 & 배드 고스트 — 앱 (화면 / 상호작용 / 네트워크 연결)
  * ============================================================ */
 (() => {
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
+  const ALLOWED_EMOTES = new Set(['👍', '👏', '😲', '😭', '👻', '🔥']);
   const $ = sel => document.querySelector(sel);
   const $$ = sel => Array.from(document.querySelectorAll(sel));
 
@@ -501,8 +502,10 @@
         checkRematch();
         break;
       case 'emote':
-        showEmote(String(msg.e).slice(0, 4), false);
-        Snd.emote();
+        if (ALLOWED_EMOTES.has(msg.e)) {
+          showEmote(msg.e, false);
+          Snd.emote();
+        }
         break;
       case 'leave':
         onOpponentLeft();
@@ -676,6 +679,47 @@
     } catch (e) {
       box.innerHTML = '<p class="qr-fail">QR을 만들 수 없어요.<br>아래 코드를 입력해 주세요.</p>';
     }
+    $('#btn-share-kakao').disabled = false;
+    $('#btn-copy-invite').disabled = false;
+  }
+
+  async function copyInviteLink() {
+    if (!S.code) return;
+    const url = joinURL(S.code);
+    try {
+      await navigator.clipboard.writeText(url);
+      toast('초대 링크를 복사했어요');
+    } catch (err) {
+      const input = document.createElement('textarea');
+      input.value = url;
+      input.setAttribute('readonly', '');
+      input.style.position = 'fixed'; input.style.opacity = '0';
+      document.body.appendChild(input);
+      input.select();
+      const copied = document.execCommand('copy');
+      input.remove();
+      toast(copied ? '초대 링크를 복사했어요' : '링크를 복사하지 못했어요');
+    }
+  }
+
+  async function shareKakaoInvite() {
+    if (!S.code) return;
+    const shareData = {
+      title: '굿 고스트 & 배드 고스트',
+      text: '같이 유령 보드게임 한 판 해요! 초대 코드는 ' + S.code + '예요.',
+      url: joinURL(S.code),
+    };
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        toast('초대 링크를 보냈어요');
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    await copyInviteLink();
+    toast('카카오톡 채팅방에 붙여넣어 주세요');
   }
 
   /* ---------------- 이모지 ---------------- */
@@ -755,6 +799,8 @@
     $('#btn-rules-game').addEventListener('click', () => $('#rules-overlay').classList.add('show'));
 
     $('#btn-host-cancel').addEventListener('click', goHome);
+    $('#btn-share-kakao').addEventListener('click', shareKakaoInvite);
+    $('#btn-copy-invite').addEventListener('click', copyInviteLink);
     $('#btn-join-cancel').addEventListener('click', goHome);
     $('#btn-join').addEventListener('click', () => { saveName(); startJoin($('#join-input').value); });
     $('#join-input').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btn-join').click(); });
@@ -808,16 +854,22 @@
 
     $('#emote-btn').addEventListener('click', ev => {
       ev.stopPropagation();
-      $('#emote-pop').classList.toggle('show');
+      const open = $('#emote-pop').classList.toggle('show');
+      $('#emote-btn').setAttribute('aria-expanded', String(open));
     });
-    document.addEventListener('click', () => $('#emote-pop').classList.remove('show'));
+    document.addEventListener('click', () => {
+      $('#emote-pop').classList.remove('show');
+      $('#emote-btn').setAttribute('aria-expanded', 'false');
+    });
     $$('#emote-pop button').forEach(b => b.addEventListener('click', ev => {
       ev.stopPropagation();
-      const e = b.textContent;
+      const e = b.dataset.emote;
+      if (!S.connected || !ALLOWED_EMOTES.has(e)) return;
       Net.send({ t: 'emote', e });
       showEmote(e, true);
       Snd.emote();
       $('#emote-pop').classList.remove('show');
+      $('#emote-btn').setAttribute('aria-expanded', 'false');
     }));
 
     $('#exit-marker').addEventListener('click', () => {
